@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0F223D;
+    color: #FFFFFF;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: #0F223D;
+    color: #FFFFFF;
+  }
+}
+
+.blueprint-grid {
+  background-color: #081324;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #081324 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-reset {
+    background-color: #ffffff !important;
+    color: #081324 !important;
+    border-color: #081324 !important;
+    box-shadow: none !important;
+  }
+}
