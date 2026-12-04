@@ -290,12 +290,3 @@ Pengembangan aplikasi memperhatikan beberapa aspek keamanan:
 ## 📄 Lisensi
 
 Project ini dikembangkan untuk tujuan pembelajaran dan akademik.
-
----
-
-\<p align="center">
-&#x20; \<b>BijakHP\</b>\<br/>
-&#x20; Smart Recommendation, Smarter Decision.
-&#x20; \<br/>\<br/>
-&#x20; © 2026 BijakHP
-\</p>
