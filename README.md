@@ -1,151 +1,303 @@
-# BijakHP
-### Sistem Pakar Diagnosa Kelayakan Smartphone
+# 📱 BijakHP
 
-BijakHP merupakan aplikasi berbasis web yang dirancang untuk membantu pengguna mengetahui tingkat kelayakan smartphone berdasarkan kondisi dan karakteristik perangkat yang diperiksa. Sistem ini menerapkan konsep kecerdasan buatan melalui pendekatan sistem pakar untuk membantu proses analisis dan pengambilan keputusan.
+### Sistem Pakar Rekomendasi Smartphone Berbasis Web
 
-Project ini dikembangkan sebagai bagian dari tugas mata kuliah **Kecerdasan Buatan (Artificial Intelligence)** Program Studi Teknik Informatika, Universitas Pamulang.
+\<p align="center">   \<img src="[https://img.shields.io/badge/Project-Sistem%20Pakar-blue?style=for-the-badge](https://img.shields.io/badge/Project-Sistem%20Pakar-blue?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Platform-Web-green?style=for-the-badge](https://img.shields.io/badge/Platform-Web-green?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Language-Indonesia-orange?style=for-the-badge](https://img.shields.io/badge/Language-Indonesia-orange?style=for-the-badge)" /> \</p>
 
-<p align="center">
-  <a href="https://bijakhp.buatin.biz.id/">
-    <strong>🌐 Kunjungi BijakHP</strong>
-  </a>
-</p>
+**BijakHP** merupakan aplikasi sistem pakar berbasis web yang dirancang untuk membantu pengguna menentukan smartphone paling sesuai berdasarkan kebutuhan, kebiasaan penggunaan, dan anggaran yang dimiliki.
+
+Aplikasi ini mengombinasikan metode **Forward Chaining, Certainty Factor, dan Weighted Scoring** untuk menghasilkan rekomendasi smartphone yang lebih terarah, terukur, dan transparan.
+
+Pengguna dapat melakukan konsultasi tanpa harus memahami spesifikasi teknis smartphone secara mendalam.
+
+🌐 **Website:** [https://bijakhp.buatin.biz.id/](https://bijakhp.buatin.biz.id/)
 
 ---
 
-## Informasi Project
+## 🎯 Tujuan Pengembangan
 
-| Keterangan | Detail |
-|---|---|
-| Nama Aplikasi | BijakHP |
-| Jenis Aplikasi | Sistem Pakar Berbasis Web |
-| Bidang | Artificial Intelligence |
-| Topik | Diagnosa Kelayakan Smartphone |
-| Platform | Website |
-| Live Demo | https://bijakhp.buatin.biz.id/ |
-| Repository | GitHub |
+BijakHP dikembangkan untuk:
 
-## Latar Belakang
+- Membantu pengguna memilih smartphone sesuai kebutuhan dan anggaran.
+- Mengurangi kesulitan dalam membandingkan spesifikasi smartphone.
+- Mengimplementasikan konsep sistem pakar dalam proses pengambilan keputusan.
+- Menghasilkan rekomendasi berdasarkan aturan pengetahuan dan perhitungan bobot kriteria.
+- Memberikan penjelasan mengenai alasan suatu smartphone direkomendasikan.
 
-Smartphone telah menjadi salah satu perangkat penting dalam aktivitas sehari-hari. Namun, tidak semua pengguna memahami bagaimana menilai kondisi dan kelayakan perangkat sebelum digunakan atau dipertimbangkan untuk dibeli.
+## ✨ Fitur Utama
 
-BijakHP dikembangkan sebagai solusi berbasis sistem pakar yang membantu pengguna melakukan pemeriksaan berdasarkan informasi dan kondisi smartphone. Dengan adanya sistem ini, proses penilaian diharapkan menjadi lebih terarah, informatif, dan mudah dipahami.
+| Fitur                   | Deskripsi                                                                    |
+| ----------------------- | ---------------------------------------------------------------------------- |
+| Konsultasi Interaktif   | Pengguna menjawab pertanyaan berdasarkan kebutuhan dan kebiasaan penggunaan. |
+| Rekomendasi Smartphone  | Menghasilkan rekomendasi smartphone berdasarkan hasil konsultasi.            |
+| Top 5 Rekomendasi       | Menampilkan lima smartphone dengan nilai kecocokan tertinggi.                |
+| Compatibility Score     | Menampilkan skor kecocokan setiap smartphone.                                |
+| Perbandingan Smartphone | Membandingkan spesifikasi beberapa smartphone.                               |
+| Filter Smartphone       | Menyaring berdasarkan merek, harga, spesifikasi, dan kondisi.                |
+| Harga Baru dan Bekas    | Menampilkan informasi harga smartphone berdasarkan kondisi produk.           |
+| Riwayat Konsultasi      | Menyimpan hasil konsultasi pengguna yang masuk ke akun.                      |
+| Favorit                 | Menyimpan smartphone yang diminati pengguna.                                 |
+| Dashboard Admin         | Mengelola data smartphone, spesifikasi, harga, dan basis pengetahuan.        |
 
-## Tujuan Pengembangan
+## 🧠 Metode Sistem Pakar
 
-1. Menerapkan konsep kecerdasan buatan dalam bentuk sistem pakar.
-2. Membantu pengguna melakukan penilaian kelayakan smartphone.
-3. Menyediakan informasi hasil diagnosa berdasarkan data yang dimasukkan.
-4. Mengembangkan aplikasi sistem pakar yang mudah digunakan melalui browser.
+BijakHP menggunakan kombinasi tiga metode untuk menghasilkan rekomendasi smartphone.
 
-## Fitur Aplikasi
+### 1. Forward Chaining
 
-- **Diagnosa Smartphone**  
-  Fasilitas untuk melakukan pemeriksaan kelayakan smartphone berdasarkan informasi yang dimasukkan pengguna.
+Forward Chaining merupakan metode inferensi yang bekerja dengan memulai proses dari fakta atau informasi yang diberikan pengguna, kemudian mencocokkannya dengan aturan dalam basis pengetahuan.
 
-- **Analisis Kelayakan**  
-  Proses pengolahan data untuk menghasilkan penilaian berdasarkan basis pengetahuan sistem.
+**Alur proses:**
 
-- **Hasil Diagnosa**  
-  Menampilkan hasil pemeriksaan sebagai informasi pendukung bagi pengguna.
+1. Pengguna menjawab pertanyaan konsultasi.
+2. Sistem mengumpulkan fakta berdasarkan jawaban.
+3. Fakta dicocokkan dengan aturan IF-THEN.
+4. Aturan yang memenuhi kondisi akan diaktifkan.
+5. Hasil inferensi digunakan untuk menentukan kebutuhan dan karakteristik smartphone yang sesuai.
 
-- **Antarmuka Berbasis Web**  
-  Dapat diakses melalui browser tanpa perlu memasang aplikasi tambahan.
+Contoh aturan:
 
-## Metode Sistem Pakar
+```text
+IF kebutuhan = Gaming
+AND prioritas = Performa
+AND anggaran = Menengah
+THEN fokus_rekomendasi = Smartphone dengan performa tinggi
+```
 
-BijakHP mengusung konsep sistem pakar, yaitu sistem yang memanfaatkan basis pengetahuan dan aturan untuk membantu menyelesaikan suatu permasalahan pada domain tertentu.
+### 2. Certainty Factor (CF)
 
-Secara umum, proses sistem pakar melibatkan:
+Certainty Factor digunakan untuk merepresentasikan tingkat keyakinan terhadap suatu kesimpulan berdasarkan aturan pengetahuan dan tingkat kepercayaan pakar.
 
-1. **Basis Pengetahuan (Knowledge Base)**  
-   Menyimpan informasi, kriteria, dan aturan yang digunakan dalam proses penilaian.
+Secara umum:
 
-2. **Mesin Inferensi (Inference Engine)**  
-   Mengolah informasi masukan dengan aturan yang tersedia.
+```text
+CF(H,E) = MB(H,E) - MD(H,E)
+```
 
-3. **Proses Diagnosa**  
-   Menghasilkan kesimpulan berdasarkan proses analisis sistem.
+Keterangan:
 
-> Catatan: Metode inferensi spesifik dan aturan diagnosa perlu disesuaikan dengan implementasi aktual pada source code BijakHP.
+- CF: Nilai kepastian.
+- MB: Measure of Belief atau tingkat kepercayaan.
+- MD: Measure of Disbelief atau tingkat ketidakpercayaan.
+- H: Hipotesis.
+- E: Evidence atau fakta pendukung.
 
-## Alur Kerja Sistem
+Nilai CF digunakan untuk membantu menggambarkan tingkat keyakinan sistem terhadap hasil inferensi.
 
-1. Pengguna membuka website BijakHP.
-2. Pengguna mengakses fitur pemeriksaan smartphone.
-3. Pengguna memasukkan informasi sesuai kebutuhan sistem.
-4. Sistem memproses data berdasarkan basis pengetahuan.
-5. Sistem menampilkan hasil diagnosa kelayakan smartphone.
+### 3. Weighted Scoring
 
-## Teknologi Pengembangan
+Weighted Scoring digunakan untuk menghitung nilai kecocokan smartphone berdasarkan sejumlah kriteria dan bobot kepentingannya.
 
-Teknologi yang digunakan dalam project ini perlu dicantumkan sesuai implementasi aktual repository.
+Kriteria yang digunakan meliputi:
 
-| Komponen | Teknologi |
-|---|---|
-| Frontend | Sesuaikan dengan source code |
-| Backend | Sesuaikan dengan source code |
-| Database | Sesuaikan dengan implementasi |
-| Deployment | Hosting Web |
+| Kriteria           | Keterangan                        |
+| ------------------ | --------------------------------- |
+| Chipset / Prosesor | Kemampuan pemrosesan              |
+| RAM                | Kapasitas memori sementara        |
+| Memori Internal    | Kapasitas penyimpanan             |
+| Kamera Utama       | Kualitas kamera belakang          |
+| Kamera Depan       | Kualitas kamera selfie            |
+| Baterai            | Kapasitas daya                    |
+| Charging           | Kecepatan pengisian daya          |
+| Layar              | Kualitas panel layar              |
+| Refresh Rate       | Kelancaran tampilan               |
+| Audio              | Kualitas suara                    |
+| Konektivitas       | 5G, NFC, dan Wi-Fi                |
+| Sistem Operasi     | OS dan dukungan pembaruan         |
+| Durabilitas        | Ketahanan perangkat dan IP Rating |
+| Video Recording    | Kemampuan perekaman video         |
 
-## Cara Mengakses
+Rumus dasar Weighted Scoring:
 
-### 1. Live Website
+```text
+Score = Σ (Bobot Kriteria × Nilai Normalisasi)
+```
 
-Aplikasi dapat langsung digunakan melalui tautan berikut:
+Bobot kriteria disesuaikan berdasarkan kebutuhan pengguna. Nilai akhir digunakan untuk mengurutkan smartphone berdasarkan tingkat kecocokannya.
 
-https://bijakhp.buatin.biz.id/
+### Alur Kombinasi Metode
 
-### 2. Menjalankan Secara Lokal
+```text
+Input Pengguna
+      |
+      v
+Pengumpulan Fakta
+      |
+      v
+Forward Chaining
+      |
+      v
+Penentuan Kebutuhan
+      |
+      v
+Certainty Factor
+      |
+      v
+Weighted Scoring
+      |
+      v
+Perankingan Smartphone
+      |
+      v
+Hasil Rekomendasi
+```
 
-Untuk menjalankan aplikasi secara lokal, clone repository terlebih dahulu:
+## 🗂️ Basis Pengetahuan (Knowledge Base)
+
+Basis pengetahuan merupakan kumpulan informasi yang digunakan sistem untuk melakukan proses inferensi dan menghasilkan rekomendasi.
+
+Basis pengetahuan BijakHP mencakup:
+
+- Kategori kebutuhan pengguna.
+- Preferensi penggunaan smartphone.
+- Rentang anggaran.
+- Aturan IF-THEN.
+- Nilai kepastian pakar.
+- Kriteria penilaian smartphone.
+- Bobot setiap kriteria.
+- Data spesifikasi smartphone.
+
+Data smartphone digunakan sebagai dasar evaluasi berdasarkan kebutuhan dan preferensi pengguna.
+
+**Sumber data:** Data spesifikasi dan harga perlu dicantumkan berdasarkan referensi yang benar-benar digunakan dalam pengembangan aplikasi.
+
+## ⚙️ Teknologi yang Digunakan
+
+Teknologi yang direncanakan dalam pengembangan BijakHP:
+
+| Teknologi    | Penggunaan                      |
+| ------------ | ------------------------------- |
+| React.js     | Pengembangan antarmuka pengguna |
+| Vite         | Build tool frontend             |
+| Node.js      | Runtime backend                 |
+| Express.js   | Pengembangan REST API           |
+| Supabase     | Database PostgreSQL             |
+| Google OAuth | Autentikasi pengguna            |
+
+## 🚀 Menjalankan Project
+
+### Prasyarat
+
+Pastikan perangkat sudah memiliki:
+
+- Node.js dan NPM.
+- Git.
+- Akun Supabase.
+- Web browser.
+
+### Instalasi
+
+Clone repository:
 
 ```bash
-git clone URL_REPOSITORY
+git clone https://github.com/hendroajadeh/BijakHP.git
 ```
 
 Masuk ke direktori project:
 
 ```bash
-cd NAMA_FOLDER_PROJECT
+cd BijakHP
 ```
 
-Selanjutnya, ikuti konfigurasi dan petunjuk instalasi sesuai teknologi yang digunakan dalam project.
+Instal dependensi frontend dan backend sesuai direktori masing-masing:
 
-## Struktur Project
-
-Struktur direktori mengikuti susunan source code pada repository GitHub.
-
-```text
-BijakHP/
-├── assets/
-├── ...
-├── ...
-└── README.md
+```bash
+cd frontend
+npm install
 ```
 
-*Struktur di atas merupakan gambaran dokumentasi dan perlu disesuaikan dengan struktur repository sebenarnya.*
+```bash
+cd ../backend
+npm install
+```
 
-## Batasan Sistem
+### Konfigurasi Environment
 
-BijakHP merupakan aplikasi sistem pakar yang berfungsi sebagai alat bantu penilaian kelayakan smartphone. Hasil diagnosa bergantung pada basis pengetahuan, aturan, dan informasi yang tersedia di dalam sistem.
+Buat file `.env` sesuai kebutuhan konfigurasi frontend dan backend.
 
-Hasil yang diberikan tidak menggantikan pemeriksaan teknis secara langsung oleh tenaga profesional.
+Contoh variabel konfigurasi:
 
-## Pengembangan
+```env
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+```
 
-Project ini dikembangkan untuk memenuhi kebutuhan pembelajaran dan penerapan konsep Artificial Intelligence, khususnya pada pengembangan sistem pakar berbasis web.
+**Catatan:** Sesuaikan nama variabel dengan konfigurasi aktual project. Jangan pernah mengunggah secret key ke repository publik.
 
-Pengembangan selanjutnya dapat mencakup penyempurnaan basis pengetahuan, penambahan kriteria penilaian, serta peningkatan pengalaman pengguna.
+### Menjalankan Aplikasi
 
-## Penutup
+Jalankan frontend dan backend menggunakan script yang tersedia pada masing-masing `package.json`.
 
-BijakHP diharapkan dapat menjadi contoh penerapan kecerdasan buatan dalam kehidupan sehari-hari melalui sistem pakar yang membantu proses penilaian kelayakan smartphone secara lebih terstruktur.
+```bash
+npm run dev
+```
+
+Pastikan konfigurasi database dan koneksi API sudah sesuai sebelum menjalankan aplikasi.
+
+## 📊 Explanation Facility
+
+Salah satu bagian penting dalam sistem pakar adalah kemampuan menjelaskan alasan di balik kesimpulan yang dihasilkan.
+
+BijakHP dirancang untuk memberikan informasi berupa:
+
+1. Kebutuhan pengguna yang berhasil diidentifikasi.
+2. Fakta yang terpenuhi berdasarkan jawaban konsultasi.
+3. Aturan IF-THEN yang aktif.
+4. Nilai Certainty Factor.
+5. Bobot dan nilai setiap kriteria.
+6. Skor akhir kecocokan smartphone.
+7. Alasan smartphone masuk dalam daftar rekomendasi.
+
+Dengan demikian, hasil rekomendasi tidak hanya berupa daftar smartphone, tetapi juga memiliki dasar penalaran yang dapat dijelaskan.
+
+## 🧪 Skenario Pengujian
+
+Berikut skenario pengujian yang digunakan sebagai dasar validasi aplikasi.
+
+| No. | Skenario                               | Hasil yang Diharapkan                          |
+| --- | -------------------------------------- | ---------------------------------------------- |
+| 1   | Konsultasi kebutuhan gaming            | Rekomendasi memprioritaskan performa           |
+| 2   | Konsultasi kebutuhan fotografi         | Rekomendasi memprioritaskan kamera             |
+| 3   | Konsultasi kebutuhan pendidikan        | Rekomendasi sesuai kebutuhan kuliah            |
+| 4   | Konsultasi kebutuhan multitasking      | Mempertimbangkan RAM dan prosesor              |
+| 5   | Pengguna dengan anggaran terbatas      | Rekomendasi sesuai rentang anggaran            |
+| 6   | Pengguna memprioritaskan baterai       | Rekomendasi mempertimbangkan kapasitas baterai |
+| 7   | Pengguna memilih preferensi merek      | Rekomendasi mempertimbangkan preferensi        |
+| 8   | Data konsultasi tidak lengkap          | Sistem menangani input dengan baik             |
+| 9   | Tidak ditemukan smartphone yang sesuai | Sistem memberikan alternatif                   |
+| 10  | Perbandingan beberapa smartphone       | Sistem menampilkan perbandingan spesifikasi    |
+
+*Hasil aktual dan status kesesuaian setiap kasus harus diisi berdasarkan pengujian langsung pada aplikasi.*
+
+## 🔐 Keamanan dan Pengelolaan Data
+
+Pengembangan aplikasi memperhatikan beberapa aspek keamanan:
+
+- Validasi input pengguna.
+- Pengelolaan hak akses pengguna dan admin.
+- Pengamanan konfigurasi database.
+- Pengelolaan autentikasi.
+- Perlindungan kredensial dan API key.
+
+## 👨‍💻 Pengembang
+
+**BijakHP** dikembangkan sebagai proyek akademik untuk penerapan mata kuliah Sistem Pakar.
+
+- Nama: Hendro Tri Dewanto
+- NIM: [Isi NIM]
+- Mata Kuliah: Sistem Pakar
+- Project: BijakHP
+
+## 📄 Lisensi
+
+Project ini dikembangkan untuk tujuan pembelajaran dan akademik.
 
 ---
 
-<p align="center">
-  <strong>BijakHP</strong><br>
-  Sistem Pakar Diagnosa Kelayakan Smartphone<br>
-  <sub>Developed as an Artificial Intelligence Project · Universitas Pamulang</sub>
-</p>
+\<p align="center">
+&#x20; \<b>BijakHP\</b>\<br/>
+&#x20; Smart Recommendation, Smarter Decision.
+&#x20; \<br/>\<br/>
+&#x20; © 2026 BijakHP
+\</p>
