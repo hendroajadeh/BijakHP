@@ -2,8 +2,6 @@
 
 ### Sistem Pakar Rekomendasi Smartphone Berbasis Web
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Project-Sistem%20Pakar-blue?style=for-the-badge](https://img.shields.io/badge/Project-Sistem%20Pakar-blue?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Platform-Web-green?style=for-the-badge](https://img.shields.io/badge/Platform-Web-green?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Language-Indonesia-orange?style=for-the-badge](https://img.shields.io/badge/Language-Indonesia-orange?style=for-the-badge)" /> \</p>
-
 **BijakHP** merupakan aplikasi sistem pakar berbasis web yang dirancang untuk membantu pengguna menentukan smartphone paling sesuai berdasarkan kebutuhan, kebiasaan penggunaan, dan anggaran yang dimiliki.
 
 Aplikasi ini mengombinasikan metode **Forward Chaining, Certainty Factor, dan Weighted Scoring** untuk menghasilkan rekomendasi smartphone yang lebih terarah, terukur, dan transparan.
